@@ -1,0 +1,104 @@
+type UserProfile = 
+ record {
+   availableCredit: nat;
+   creditScore: nat;
+   email: text;
+   memberSince: int;
+   name: text;
+   "principal": principal;
+   totalPurchases: nat;
+ };
+type UpdateProductRequest = 
+ record {
+   category: text;
+   description: text;
+   id: nat;
+   imageUrl: text;
+   isActive: bool;
+   name: text;
+   price: nat;
+   stock: nat;
+ };
+type ProductsPage = 
+ record {
+   items: vec Product;
+   page: nat;
+   pageSize: nat;
+   total: nat;
+ };
+type Product = 
+ record {
+   category: text;
+   createdAt: int;
+   description: text;
+   id: nat;
+   imageUrl: text;
+   isActive: bool;
+   name: text;
+   price: nat;
+   stock: nat;
+ };
+type OrderStatus = 
+ variant {
+   cancelled;
+   delivered;
+   pending;
+   processing;
+   shipped;
+ };
+type OrderItem = 
+ record {
+   price: nat;
+   productId: nat;
+   productName: text;
+   quantity: nat;
+ };
+type Order = 
+ record {
+   createdAt: int;
+   id: nat;
+   items: vec OrderItem;
+   status: OrderStatus;
+   total: nat;
+   updatedAt: int;
+   userId: principal;
+ };
+type CreateProductRequest = 
+ record {
+   category: text;
+   description: text;
+   imageUrl: text;
+   name: text;
+   price: nat;
+   stock: nat;
+ };
+type CartItemWithProduct = 
+ record {
+   addedAt: int;
+   product: opt Product;
+   productId: nat;
+   quantity: nat;
+ };
+service : {
+  addToCart: (productId: nat, quantity: nat) -> ();
+  clearCart: () -> ();
+  createOrder: (couponCode: opt text) -> (opt Order);
+  createProduct: (req: CreateProductRequest) -> (Product);
+  deleteProduct: (id: nat) -> (bool);
+  getAllOrders: () -> (vec Order);
+  getCart: () -> (vec CartItemWithProduct);
+  getOrder: (orderId: nat) -> (opt Order);
+  getOrders: () -> (vec Order);
+  getProduct: (id: nat) -> (opt Product) query;
+  getProducts: (page: nat, pageSize: nat) -> (ProductsPage) query;
+  getProductsByCategory: (category: text) -> (vec Product) query;
+  getUserProfile: () -> (UserProfile);
+  isAdmin: () -> (bool);
+  removeFromCart: (productId: nat) -> ();
+  searchProducts: (searchQuery: text) -> (vec Product) query;
+  triggerAdminSetup: () -> (bool);
+  updateCartQuantity: (productId: nat, quantity: nat) -> ();
+  updateOrderStatus: (orderId: nat, status: OrderStatus) -> (opt Order);
+  updateProduct: (req: UpdateProductRequest) -> (opt Product);
+  updateUserProfile: (name: text, email: text) -> (opt UserProfile);
+}

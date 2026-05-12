@@ -1,0 +1,86 @@
+// Version: 1.0.0
+type CartItem__1044444615 = {addedAt : Int; productId : Nat; quantity : Nat};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OrderItem__241319351 =
+  {price : Nat; productId : Nat; productName : Text; quantity : Nat};
+type OrderStatus__272730104 =
+  {#cancelled; #delivered; #pending; #processing; #shipped};
+type Order__141779993 =
+  {
+    createdAt : Int;
+    id : Nat;
+    items : [OrderItem__241319351];
+    status : OrderStatus__272730104;
+    total : Nat;
+    updatedAt : Int;
+    userId : Principal
+  };
+type Product__750902660 =
+  {
+    category : Text;
+    createdAt : Int;
+    description : Text;
+    id : Nat;
+    imageUrl : Text;
+    isActive : Bool;
+    name : Text;
+    price : Nat;
+    stock : Nat
+  };
+type UserProfile__277265826 =
+  {
+    availableCredit : Nat;
+    creditScore : Nat;
+    email : Text;
+    memberSince : Int;
+    name : Text;
+    principal : Principal;
+    totalPurchases : Nat
+  };
+actor {
+  stable carts :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<CartItem__1044444615>>;
+      var size : Nat__490723111
+    };
+  stable orders :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Order__141779993]];
+      var elementIndex : Nat__490723111
+    };
+  stable products :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Product__750902660]];
+      var elementIndex : Nat__490723111
+    };
+  stable profiles :
+    {
+      var root : Node__46230540<Principal, UserProfile__277265826>;
+      var size : Nat__490723111
+    };
+  stable state :
+    {
+      var adminPrincipal : ?Principal;
+      var nextOrderId : Nat;
+      var nextProductId : Nat;
+      var seeded : Bool
+    }
+};
